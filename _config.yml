@@ -1,0 +1,17 @@
+title: "Project Notebook"
+description: "Track projects and short updates"
+markdown: kramdown
+theme: null
+collections:
+  projects:
+    output: true
+    permalink: /projects/:path/
+  log:
+    output: true
+    permalink: /log/:path/
+defaults:
+  - scope: {path: "", type: "projects"}
+    values: {layout: project}
+  - scope: {path: "", type: "log"}
+    values: {layout: log}
+permalink: pretty

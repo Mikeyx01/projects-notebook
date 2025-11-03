@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="card">
+  <h1>{{ page.title }}</h1>
+  {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
+  {% if page.summary %}<p class="muted">{{ page.summary }}</p>{% endif %}
+  {{ content }}
+</article>
+
+<h2>Log</h2>
+<ul class="list">
+  {% assign related = site.log | where: "project", page.slug | sort: "date" | reverse %}
+  {% if related.size == 0 %}<li>No log entries yet.</li>{% endif %}
+  {% for item in related %}
+    <li class="card">
+      <div class="muted">{{ item.date | date: "%b %d, %Y" }}</div>
+      <strong>{{ item.title }}</strong>
+      {{ item.content }}
+    </li>
+  {% endfor %}
+</ul>

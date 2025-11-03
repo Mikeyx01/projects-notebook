@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{{ page.title }} • {{ site.title }}</title>
+<link rel="stylesheet" href="{{ "/assets/style.css" | relative_url }}">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a href="{{ "/" | relative_url }}">Project Notebook</a>
+      <a href="{{ "/projects/" | relative_url }}">Projects</a>
+      <a href="{{ "/log/" | relative_url }}">Log</a>
+      <a href="{{ "/now/" | relative_url }}">Now</a>
+      <a href="{{ "/about/" | relative_url }}">About</a>
+    </nav>
+  </header>
+  <main class="container">
+    {{ content }}
+  </main>
+  <footer class="container"><small>Built with GitHub Pages (static)</small></footer>
+</body>
+</html>
